@@ -219,11 +219,11 @@ export default function StoryPage() {
   const newest = story.latestReport;
   const overview = story.digest
     ? {
-        label: t("AI 综述", "AI summary"),
+        label: t("综述", "Summary"),
         text: story.digest,
         note: story.digestUpdatedAt
-          ? t(`AI 根据报道生成 · ${relativeTime(story.digestUpdatedAt)}更新`, `Written by AI from the coverage · updated ${relativeTime(story.digestUpdatedAt, undefined, "en")}`)
-          : t("AI 根据报道生成", "Written by AI from the coverage"),
+          ? t(`根据报道生成 · ${relativeTime(story.digestUpdatedAt)}更新`, `Written from the coverage · updated ${relativeTime(story.digestUpdatedAt, undefined, "en")}`)
+          : t("根据报道生成", "Written from the coverage"),
       }
     : story.summary
       ? { label: t("事件摘要", "Story summary"), text: story.summary, note: null }

@@ -371,7 +371,7 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
           <p className="text-ui-label-lg leading-[1.8] text-ink-2">{item.reason}</p>
         </RailSection>
       ) : (
-        verdict && <RailSection title={shownScore(item.score) !== null ? t("AI 评分", "AI score") : undefined}>{verdict}</RailSection>
+        verdict && <RailSection title={shownScore(item.score) !== null ? t("评分", "Score") : undefined}>{verdict}</RailSection>
       )}
       {daily && (
         <RailSection title={t("收录于", "Featured in")}>
@@ -471,7 +471,7 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
 
           {item.summary && (!isPost || item.summary.replace(/\s+/g, " ").trim() !== item.title) && (
             <section className={isPost ? "mt-4" : "mt-7 xl:mt-8"}>
-              <div className="mb-2 text-ui-caption font-semibold text-accent">{summaryOnly ? t("摘要", "Summary") : t("AI 导读", "AI brief")}</div>
+              <div className="mb-2 text-ui-caption font-semibold text-accent">{summaryOnly ? t("摘要", "Summary") : t("导读", "Brief")}</div>
               <p className="text-ui-heading-sm leading-[1.7] text-ink xl:text-ui-heading xl:leading-[1.7]"><MentionText runs={summaryRuns} /></p>
             </section>
           )}
