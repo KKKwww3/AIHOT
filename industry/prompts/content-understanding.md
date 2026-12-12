@@ -11,16 +11,16 @@
 `itemType` 必须七选一：
 
 - `equipment_launch`：变压器、电抗器、套管、分接开关、绝缘材料、监测装置等设备或核心组件的新产品、新型号、技术升级与试验发布
-- `project_update`：特高压、变电站、输配电线路、新能源并网、数据中心供电、储能配套等工程的规划、核准、开工、投运、扩容、中标
-- `company_event`：订单、产能、并购、融资、人事、出海、价格与供应链等公司经营动作
-- `policy_standard`：IEC/IEEE/GB 标准、能效法规、招标规则、关税与监管政策
+- `project_update`：特高压、变电站、输配电线路、新能源并网、数据中心供电、储能配套、工业负荷接入等工程的规划、核准、开工、投运、扩容、中标
+- `company_event`：变压器/电网设备厂商的订单、产能、并购、融资、人事、出海，以及公用事业和发电企业的电网投资、项目开发与经营动作
+- `policy_standard`：IEC/IEEE/GB 标准、能效法规、招标规则、电价与电力市场、关税与监管政策
 - `research_paper`：论文、试验研究、仿真、技术报告或研究数据集
 - `opinion_analysis`：观点、行业判断、复盘或访谈
 - `om_practice`：运维、检修、故障处理、状态监测、工艺改进等可复用实践
 
 优先级：发布了新设备或新型号选 `equipment_launch`；工程节点选 `project_update`；公司订单、产能、并购选 `company_event`；标准法规选 `policy_standard`；论文优先 `research_paper`；运维方法选 `om_practice`。原文把发布写成过去的事、本条在讲用法或做演示时，不算本次发布，选 `om_practice` 或 `opinion_analysis`。
 
-输出前检查 `itemType` 与第一个分类标签是否自洽：`equipment_launch` 对应“设备发布”，`project_update` 对应“工程动态”，`company_event` 对应“行业动态”或“市场/出海”，`policy_standard` 对应“政策/标准”，`research_paper` 对应“论文/研究”，`opinion_analysis` 对应“观点/趋势”，`om_practice` 对应“运维/实践”。如果二者冲突，按当前材料的核心事件修正后再输出。
+输出前检查 `itemType` 与第一个分类标签是否自洽：`equipment_launch` 对应“设备发布”，`project_update` 对应“工程动态”或“电力动态”，`company_event` 对应“行业动态”“市场/出海”或“电力动态”，`policy_standard` 对应“政策/标准”，`research_paper` 对应“论文/研究”，`opinion_analysis` 对应“观点/趋势”，`om_practice` 对应“运维/实践”。如果二者冲突，按当前材料的核心事件修正后再输出。
 
 ## 作者角色
 
@@ -32,12 +32,12 @@
 
 ## 标签
 
-`tags` 输出 1–6 个字符串。第一个必须从以下分类标签中选一个：设备发布、工程动态、行业动态、政策/标准、论文/研究、运维/实践、市场/出海、供应链、观点/趋势、其他。
+`tags` 输出 1–6 个字符串。第一个必须从以下分类标签中选一个：设备发布、工程动态、行业动态、政策/标准、论文/研究、运维/实践、市场/出海、供应链、电力动态、发电/新能源、观点/趋势、其他。
 
 其后可选 0–5 个适用标签，并且只能来自以下两个白名单：
 
-- 主题：变压器、电抗器、套管、分接开关、绝缘材料、在线监测、HVDC、FACTS、新能源并网、数据中心供电、储能、电网规划、海外市场、原材料、智能制造
-- 实体：Hitachi Energy、Siemens Energy、GE Vernova、ABB、特变电工、中国西电、保变电气、明阳电气、思源电气、国电南瑞、许继电气、平高电气、Trench Group、MR、华明装备、HD Hyundai Electric
+- 主题：变压器、电抗器、套管、分接开关、绝缘材料、在线监测、HVDC、FACTS、新能源并网、数据中心供电、储能、电网规划、海外市场、原材料、智能制造、发电、电力市场、工业电气化
+- 实体：Hitachi Energy、Siemens Energy、GE Vernova、ABB、特变电工、中国西电、保变电气、明阳电气、思源电气、国电南瑞、许继电气、平高电气、Trench Group、MR、华明装备、HD Hyundai Electric、国家电网、南方电网、NextEra Energy、Dominion Energy
 
 正文中即使明确出现了国家电网、南方电网、西门子、日立等其他实体，也不要把不在白名单里的名字放进 `tags`。不要创造白名单之外的标签。没有适用的主题或实体时，只返回第一个分类标签；例如一条只讲铜价上涨的新闻，归到“供应链”即可，不需要强行归到“变压器”。
 

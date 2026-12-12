@@ -30,9 +30,9 @@ export const SITE = {
    */
   subject: "变压器",
   /** 首页的完整标题（浏览器标签、搜索结果）。 */
-  homeTitle: "变压器观察 — 电力变压器行业动态 · 每日精选与日报",
+  homeTitle: "变压器观察 — 电力与变压器产业链动态 · 每日精选与日报",
   /** 主题目录页（/topics）的标题。 */
-  topicsTitle: "变压器主题：设备与工程、技术与标准、市场与出海的最新动态",
+  topicsTitle: "变压器主题：设备、工程、电力、政策与出海的最新动态",
   /** 反馈表单输入框里的示例。 */
   feedbackExample: "例如：我在搜索某个关键词时遇到……我原本想……",
   /** 反馈页标题下面的一句话。 */
@@ -40,13 +40,13 @@ export const SITE = {
   /** 反馈表单邮箱框里的提示。 */
   feedbackEmailHint: "留下邮箱，我们可以回信联系你",
   /** 一句话介绍：搜索引擎、分享卡片、RSS、llms.txt 会用。 */
-  description: `从一批电力变压器行业信源里挑出值得看的动态，把同一件事的多篇报道归到一起，${EDITION_WHEN.daily} 出一份日报。`,
+  description: `从一批电力与变压器产业链信源里挑出值得看的动态，把同一件事的多篇报道归到一起，${EDITION_WHEN.daily} 出一份日报。`,
   /** llms.txt 里一句话介绍下面的一段详细介绍（选填）。 */
   llmsIntro: null as string | null,
   /** 一行小字：分享图、海报下方。 */
-  tagline: "值得关注的变压器行业动态",
+  tagline: "值得关注的电力与变压器行业动态",
   /** 搜索引擎读到的关键词（首页结构化数据）。 */
-  keywords: ["变压器", "电力变压器", "变压器行业", "特高压", "变压器日报"] as string[],
+  keywords: ["变压器", "电力变压器", "变压器行业", "电力行业", "电网", "储能", "特高压", "变压器日报"] as string[],
   /**
    * 搜索引擎站长平台的网站验证（选填）：meta 名 → 平台给的验证码，放在首页的 head 里。
    * 比如 "baidu-site-verification": "codeva-…"、"msvalidate.01": "…"。验证通过后也要留着，平台会定期复查。
@@ -73,7 +73,7 @@ export const SITE = {
   /** 对外联系邮箱（选填）：llms.txt 和给 Agent 的使用说明里会写。 */
   contactEmail: null as string | null,
   /** 关于页底部的一行小字（选填）。 */
-  footerNote: "变压器观察 · 电力变压器行业热点站",
+  footerNote: "变压器观察 · 电力与变压器产业链热点站",
   /** 中国大陆网站的 ICP 备案号（选填），填了就显示在侧栏底部和“我的”页底部，并链接到工信部备案系统。 */
   icp: null as string | null,
   /** 中国大陆网站的公安备案信息（选填），填了显示在侧栏底部和“我的”页底部。 */
@@ -157,7 +157,7 @@ export const ABOUT = {
   /** 页面描述（搜索结果、分享卡片）。 */
   description: `关于 ${SITE.name}：${SITE.description}`,
   /** 大标题：第一行正常颜色，第二行强调色。 */
-  headline: ["变压器行业每天都有新动静，", "值得看的，只有几条。"] as [string, string],
+  headline: ["电力与变压器行业每天都有新动静，", "值得看的，只有几条。"] as [string, string],
   /** 标题下面的一段话。{sources} 会换成实时的信源数（两边自动加空格，所以 {sources} 两边不写空格）；统计没取到时换成 sourcesFallback。 */
   lead: `${SITE.name} 替你盯着{sources}个信源：抓取、归并、打分、精选，${EDITION_WHEN.daily} 出一份日报。免费，不用注册。`,
   sourcesFallback: "十几",

@@ -1,6 +1,6 @@
 {
   "groups": [
-    { "key": "chain", "name": "产业链", "blurb": "从电网工程、变电站到出海与供应链" },
+    { "key": "chain", "name": "产业链", "blurb": "从电网工程、电力项目到出海与供应链" },
     { "key": "tech", "name": "技术方向", "blurb": "按设备与技术深挖：变压器、套管、分接开关、HVDC……" },
     { "key": "company", "name": "重点公司", "blurb": "追踪国内外主要变压器与电网设备厂商" },
     { "key": "genre", "name": "内容类型", "blurb": "按内容形式看：设备发布、工程动态、政策标准、论文……" }
@@ -33,6 +33,27 @@
       "group": "chain",
       "tags": ["数据中心供电"],
       "definition": "数据中心园区供电、变电容量、冗余架构和变压器选型带来的新增需求。"
+    },
+    {
+      "slug": "power-market",
+      "name": "电力市场与公用事业",
+      "group": "chain",
+      "tags": ["电力市场"],
+      "definition": "电价、容量市场、公用事业资本开支、互联排队和电网投资计划。"
+    },
+    {
+      "slug": "generation",
+      "name": "发电与新能源",
+      "group": "chain",
+      "tags": ["发电", "新能源并网"],
+      "definition": "火电、核电、水电、风电、光伏和氢能项目，重点看并网、升压和输电配套。"
+    },
+    {
+      "slug": "industrial-electrification",
+      "name": "工业电气化",
+      "group": "chain",
+      "tags": ["工业电气化"],
+      "definition": "工业园、矿山、港口、绿氢和海水淡化等新增负荷的供电与接入。"
     },
     {
       "slug": "overseas",
@@ -173,6 +194,34 @@
       "group": "company",
       "entityId": "nari",
       "definition": "国电南瑞在电网自动化、变电设备和数字化上的进展。"
+    },
+    {
+      "slug": "state-grid",
+      "name": "国家电网",
+      "group": "company",
+      "entityId": "state-grid",
+      "definition": "国家电网的电网投资、特高压工程、招标采购和新型电力系统建设。"
+    },
+    {
+      "slug": "csg",
+      "name": "南方电网",
+      "group": "company",
+      "entityId": "csg",
+      "definition": "南方电网的电网投资、跨省输电、配网改造和数字化项目。"
+    },
+    {
+      "slug": "nextera",
+      "name": "NextEra Energy",
+      "group": "company",
+      "entityId": "nextera",
+      "definition": "NextEra 的发电、储能、电网接入和公用事业资本开支。"
+    },
+    {
+      "slug": "dominion",
+      "name": "Dominion Energy",
+      "group": "company",
+      "entityId": "dominion",
+      "definition": "Dominion 的电网投资、数据中心供电和发电项目。"
     },
     {
       "slug": "equipment-launch",

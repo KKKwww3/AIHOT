@@ -13,7 +13,8 @@
  */
 export const CATEGORIES = [
   { key: "equipment", tagColor: "indigo", label: "设备", feedLabel: "设备与技术", section: "设备与技术", guide: "变压器、电抗器、套管、分接开关、绝缘材料、在线监测装置等设备本身的新产品、新型号、技术参数、工艺与试验进展。只有设备发布和技术变化归这里；工程建设归工程，公司订单归行业。" },
-  { key: "projects", tagColor: "turquoise", label: "工程", feedLabel: "电网工程", section: "电网工程", guide: "特高压、变电站、输配电线路、新能源并网、数据中心供电、储能配套等工程的规划、核准、开工、投运、扩容和中标。重点是可确认的工程节点，不是设备参数。" },
+  { key: "projects", tagColor: "turquoise", label: "工程", feedLabel: "电网工程", section: "电网工程", guide: "特高压、变电站、输配电线路、新能源并网、数据中心供电、储能配套、工业负荷接入等工程的规划、核准、开工、投运、扩容和中标。重点是可确认的工程节点，不是设备参数。" },
+  { key: "power", tagColor: "blue", label: "电力", feedLabel: "电力与能源", section: "电力与能源", guide: "发电、新能源、储能、数据中心供电、电力市场、公用事业和工业电气化等，只要与电网、变电站、变压器需求或运行有可解释的联系。发电技术本身没有电网传导路径时不归这里。" },
   { key: "industry", tagColor: "orange", label: "行业", feedLabel: "行业与市场", section: "行业与市场", guide: "已发生的公司经营、订单、产能、并购、融资、人事、出海、价格与供应链变化，以及真实事故和调查进展。公司发布设备仍归设备，不因发布方是公司就归行业。" },
   { key: "policy", tagColor: "cyan", label: "政策", feedLabel: "标准与政策", section: "标准与政策", guide: "IEC、IEEE、GB、电网公司标准、能效法规、招标规则、关税与监管政策的变化。标准解读和技术分析归这里；具体工程执行归工程。" },
   { key: "paper", tagColor: "violet", label: "论文", feedLabel: "论文研究", section: "论文研究", guide: "以新研究方法、试验设计、仿真和发现为核心的论文、技术报告或研究数据集。设备产品说明归设备，工程案例归工程。" },
@@ -21,7 +22,7 @@ export const CATEGORIES = [
 ] as const satisfies ReadonlyArray<{ key: string; tagColor: string; label: string; feedLabel?: string; section: string; guide: string; commentary?: true }>;
 
 /**
- * 这个行业最受关注的一类发布（AI 行业是新模型）：日报报头的“N 个新设备”、改分类后修订已出的报告都按它数。
+ * 这个行业最受关注的一类发布（示例行业是新设备）：日报报头的“N 个新设备”、改分类后修订已出的报告都按它数。
  * category 是类别，tag 是标签，两者都对上才算；unit 接在数字后面。
  * 没有这样一类的行业设成 null，报头就不显示这个数。
  */
@@ -40,17 +41,17 @@ export const ITEM_TYPES = ["equipment_launch", "project_update", "company_event"
 
 /** 每篇资料的第一个标签必须是这些“分类标签”之一。 */
 export const CATEGORY_TAGS = [
-  "设备发布", "工程动态", "行业动态", "政策/标准", "论文/研究", "运维/实践", "市场/出海", "供应链", "观点/趋势", "其他",
+  "设备发布", "工程动态", "行业动态", "政策/标准", "论文/研究", "运维/实践", "市场/出海", "供应链", "电力动态", "发电/新能源", "观点/趋势", "其他",
 ] as const;
 
 /** 可选的主题标签。 */
 export const TOPIC_TAGS = [
-  "变压器", "电抗器", "套管", "分接开关", "绝缘材料", "在线监测", "HVDC", "FACTS", "新能源并网", "数据中心供电", "储能", "电网规划", "海外市场", "原材料", "智能制造",
+  "变压器", "电抗器", "套管", "分接开关", "绝缘材料", "在线监测", "HVDC", "FACTS", "新能源并网", "数据中心供电", "储能", "电网规划", "海外市场", "原材料", "智能制造", "发电", "电力市场", "工业电气化",
 ] as const;
 
 /** 可选的实体标签（公司、机构、平台）。 */
 export const ENTITY_TAGS = [
-  "Hitachi Energy", "Siemens Energy", "GE Vernova", "ABB", "特变电工", "中国西电", "保变电气", "明阳电气", "思源电气", "国电南瑞", "许继电气", "平高电气", "Trench Group", "MR", "华明装备", "HD Hyundai Electric",
+  "Hitachi Energy", "Siemens Energy", "GE Vernova", "ABB", "特变电工", "中国西电", "保变电气", "明阳电气", "思源电气", "国电南瑞", "许继电气", "平高电气", "Trench Group", "MR", "华明装备", "HD Hyundai Electric", "国家电网", "南方电网", "NextEra Energy", "Dominion Energy",
 ] as const;
 
 /** 模型常写的近义词，统一成词表里的写法。 */
@@ -62,6 +63,7 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   运维: "运维/实践", 检修: "运维/实践", 实践: "运维/实践", 教程: "运维/实践", 故障: "运维/实践",
   出海: "市场/出海", 海外: "市场/出海", 订单: "市场/出海", 融资: "行业动态", 并购: "行业动态", 收购: "行业动态", 产能: "行业动态",
   供应链: "供应链", 原材料: "供应链", 铜价: "供应链", 硅钢: "供应链",
+  电力: "电力动态", 公用事业: "电力动态", 发电: "发电/新能源", 新能源: "发电/新能源", 电力市场: "电力动态",
   趋势: "观点/趋势", 观点: "观点/趋势", 评论: "观点/趋势",
   行业: "行业动态", 动态: "行业动态", 公司: "行业动态",
 };
@@ -73,6 +75,7 @@ export const TAG_DISPLAY: Readonly<Record<string, string | null>> = {
   "运维/实践": "运维",
   "市场/出海": "出海",
   "观点/趋势": "观点",
+  "发电/新能源": "发电与新能源",
 };
 
 // ── 公司与主体 ──────────────────────────────────────────────────────────────────────────
@@ -101,6 +104,10 @@ export const ENTITIES: Record<string, { name: string; displayTag: string | null;
   mr: { name: "Maschinenfabrik Reinhausen", displayTag: "MR", aliases: ["Maschinenfabrik Reinhausen", "Reinhausen", "MR", "莱茵豪森"], orgNames: ["Maschinenfabrik Reinhausen", "MR", "Reinhausen"] },
   huaming: { name: "华明装备", displayTag: "华明装备", aliases: ["华明装备", "华明", "Huaming"], orgNames: ["华明装备", "上海华明电力设备制造有限公司"] },
   "hd-hyundai": { name: "HD Hyundai Electric", displayTag: "HD Hyundai Electric", aliases: ["HD Hyundai Electric", "Hyundai Electric", "现代电气"], orgNames: ["HD Hyundai Electric", "Hyundai Electric"] },
+  "state-grid": { name: "国家电网", displayTag: "国家电网", aliases: ["国家电网", "国网", "State Grid"], orgNames: ["国家电网", "国家电网有限公司", "State Grid", "State Grid Corporation of China"], otherNames: ["国网能源研究院", "国网经研院"] },
+  csg: { name: "南方电网", displayTag: "南方电网", aliases: ["南方电网", "China Southern Power Grid", "CSG"], orgNames: ["南方电网", "中国南方电网有限责任公司", "China Southern Power Grid"] },
+  nextera: { name: "NextEra Energy", displayTag: "NextEra Energy", aliases: ["NextEra Energy", "NextEra", "Florida Power & Light", "FPL"], orgNames: ["NextEra Energy", "NextEra", "Florida Power & Light", "FPL"] },
+  dominion: { name: "Dominion Energy", displayTag: "Dominion Energy", aliases: ["Dominion Energy", "Dominion"], orgNames: ["Dominion Energy", "Dominion"] },
 };
 
 /**
@@ -124,6 +131,10 @@ export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; pattern
   { id: "mr", name: "Maschinenfabrik Reinhausen", patterns: [/maschinenfabrik\s*reinhausen|reinhausen|莱茵豪森/i] },
   { id: "huaming", name: "华明装备", patterns: [/华明装备|上海华明|\bhuaming\b/i] },
   { id: "hd-hyundai", name: "HD Hyundai Electric", patterns: [/hd\s*hyundai\s*electric|hyundai\s*electric/i] },
+  { id: "state-grid", name: "国家电网", patterns: [/国家电网|国网|state\s*grid/i] },
+  { id: "csg", name: "南方电网", patterns: [/南方电网|china\s*southern\s*power/i] },
+  { id: "nextera", name: "NextEra Energy", patterns: [/nextera|florida\s*power\s*&\s*light|\bfpl\b/i] },
+  { id: "dominion", name: "Dominion Energy", patterns: [/dominion\s*energy|\bdominion\b/i] },
 ];
 
 /** 这些域名上的文章，发布方就是对应的公司（托管平台如 GitHub、arXiv 不算）。 */
@@ -142,6 +153,10 @@ export const PUBLISHER_DOMAINS: ReadonlyArray<{ entityId: string; domains: reado
   { entityId: "trench", domains: ["trench-group.com"] },
   { entityId: "mr", domains: ["reinhausen.com"] },
   { entityId: "huaming", domains: ["huaming.com"] },
+  { entityId: "state-grid", domains: ["sgcc.com.cn", "www.sgcc.com.cn"] },
+  { entityId: "csg", domains: ["csg.cn", "www.csg.cn"] },
+  { entityId: "nextera", domains: ["nexteraenergy.com"] },
+  { entityId: "dominion", domains: ["dominionenergy.com"] },
 ];
 
 /** 原文里的这些写法也算提到了对应公司。 */
@@ -172,6 +187,10 @@ export const GROUPING_PACK = {
     { id: "mr", pattern: /maschinenfabrik\s*reinhausen|reinhausen|莱茵豪森/i },
     { id: "huaming", pattern: /华明装备|上海华明|\bhuaming\b/i },
     { id: "hd-hyundai", pattern: /hd\s*hyundai\s*electric|hyundai\s*electric/i },
+    { id: "state-grid", pattern: /国家电网|国网|state\s*grid/i },
+    { id: "csg", pattern: /南方电网|china\s*southern\s*power/i },
+    { id: "nextera", pattern: /nextera|florida\s*power\s*&\s*light|\bfpl\b/i },
+    { id: "dominion", pattern: /dominion\s*energy|\bdominion\b/i },
     { id: "cigre", pattern: /\bcigre\b|国际大电网会议/i },
     { id: "epri", pattern: /\bepri\b|电力科学研究院/i },
     { id: "ieee", pattern: /\bieee\b/i },
